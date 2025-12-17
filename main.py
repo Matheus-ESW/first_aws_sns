@@ -1,8 +1,12 @@
+import os
 import boto3
 import json
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Criar o cliente SNS
-sns_client = boto3.client('sns', region_name='us-east-1')
+sns_client = boto3.client('sns', os.getenv("AWS_DEFAULT_REGION"))
 
 # Criar a mensagem JSON
 message = {
